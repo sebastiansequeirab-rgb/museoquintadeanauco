@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espacios para Eventos — Museo Quinta de Anauco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'qa-dark':    '#161a0c',
+            'qa-mid':     '#1e2410',
+            'qa-surface': '#272e15',
+            'qa-raised':  '#313a1b',
+            'qa-rust':    '#c4521a',
+            'qa-rust-lt': '#d96328',
+            'qa-cream':   '#f0e6d0',
+            'qa-muted':   '#b5ab94',
+            'qa-olive':   '#7a8a42',
+            'qa-gold':    '#9e7c2a',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body:    ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 17px; }
+    body {
+      background-color: #161a0c;
+      color: #f0e6d0;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+    }
+
+    /* ─── Typography ─────────────────────────────────────── */
+    .heading-xl { font-family: 'Cormorant Garamond', serif; font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; }
+    .heading-lg { font-family: 'Cormorant Garamond', serif; font-weight: 400; letter-spacing: -0.015em; line-height: 1.12; }
+    .heading-md { font-family: 'Cormorant Garamond', serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+    .label-caps { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #c4521a; }
+    .divider { width: 48px; height: 2px; background: linear-gradient(90deg, #c4521a, transparent); }
+
+    /* ─── Nav ────────────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(22, 26, 12, 0.92);
+      backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid rgba(196, 82, 26, 0.12);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 2rem;
+    }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 500;
+      letter-spacing: 0.06em; color: #f0e6d0;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-brand span { color: #c4521a; }
+    .nav-links { display: flex; gap: 1.8rem; align-items: center; }
+    .nav-links a {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.11em; text-transform: uppercase;
+      color: #b5ab94; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #f0e6d0; }
+    .nav-cta {
+      background: #c4521a; color: #f0e6d0 !important;
+      padding: 0.52rem 1.25rem; border-radius: 2px;
+      letter-spacing: 0.1em !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #d96328 !important; }
+    #nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.4rem; }
+    #nav-toggle span { display: block; width: 22px; height: 2px; background: #f0e6d0; margin: 4px 0; }
+    #mobile-menu {
+      display: none; flex-direction: column; gap: 0;
+      border-top: 1px solid rgba(196,82,26,0.15);
+    }
+    #mobile-menu a {
+      display: block; padding: 0.9rem 2rem;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #b5ab94; text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color 0.2s, background 0.2s;
+    }
+    #mobile-menu a:hover { color: #f0e6d0; background: rgba(196,82,26,0.08); }
+    #mobile-menu a.nav-cta {
+      color: #f0e6d0 !important; background: #c4521a;
+      margin: 1rem 2rem; border-radius: 2px; border: none;
+    }
+    #mobile-menu.open { display: flex; }
+
+    /* ─── Hero ───────────────────────────────────────────── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 20%, rgba(196,82,26,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 80% at 80% 80%, rgba(122,138,66,0.08) 0%, transparent 60%),
+        #161a0c;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: repeating-linear-gradient(45deg, rgba(240,230,208,0.5) 0px, rgba(240,230,208,0.5) 1px, transparent 1px, transparent 40px);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 8rem 2rem 4rem;
+      max-width: 820px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-logo {
+      width: 100%; max-width: 560px;
+      height: auto; object-fit: contain;
+      margin: 0 auto 3rem; display: block;
+      filter: brightness(1.05);
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: #c4521a; margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      font-weight: 300; letter-spacing: -0.025em;
+      line-height: 0.96; color: #f0e6d0;
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em { font-style: italic; color: #c4521a; }
+    .hero-sub {
+      font-size: 1.05rem; color: #b5ab94;
+      max-width: 520px; margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: #b5ab94; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─── Buttons ─────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #c4521a; color: #f0e6d0;
+      padding: 0.9rem 2.2rem; border-radius: 2px;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 24px rgba(196,82,26,0.25), 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .btn-primary:hover { background: #d96328; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: #f0e6d0;
+      padding: 0.9rem 2.2rem; border-radius: 2px;
+      border: 1px solid rgba(240,230,208,0.25);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(240,230,208,0.5); background: rgba(240,230,208,0.05); }
+
+    /* ─── Layout ──────────────────────────────────────────── */
+    .section { position: relative; z-index: 1; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ─── Intro ───────────────────────────────────────────── */
+    #intro { padding: 7rem 0 6rem; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .intro-text p { font-size: 1.05rem; color: #b5ab94; line-height: 1.8; margin-bottom: 1.2rem; }
+    .intro-text p strong { color: #f0e6d0; font-weight: 500; }
+    /* ─── Stats block ────────────────────────────────── */
+    .intro-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border: 1px solid rgba(196,82,26,0.22); overflow: hidden;
+    }
+    .intro-stat {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem 1.8rem 1.75rem;
+      background: #181d0f; position: relative; overflow: hidden;
+      min-height: 148px;
+    }
+    .intro-stat::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, #c4521a 0%, transparent 100%);
+    }
+    .intro-stat:nth-child(1),
+    .intro-stat:nth-child(3) { border-right: 1px solid rgba(196,82,26,0.15); }
+    .intro-stat:nth-child(1),
+    .intro-stat:nth-child(2) { border-bottom: 1px solid rgba(196,82,26,0.15); }
+    .intro-stat::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 90% 70% at 20% 50%, rgba(196,82,26,0.06) 0%, transparent 70%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .intro-stat:hover::after { opacity: 1; }
+    .intro-stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.2rem; font-weight: 300;
+      color: #c4521a; line-height: 1;
+      margin-bottom: 0.6rem; letter-spacing: -0.02em;
+    }
+    .intro-stat-number.sm {
+      font-size: 1.6rem; line-height: 1.3;
+      font-style: italic; font-weight: 400;
+      color: #c4521a; margin-bottom: 0.6rem;
+    }
+    .intro-stat-icon { margin-bottom: 0.75rem; display: flex; align-items: center; }
+    .intro-stat-label {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #7a8a42; font-weight: 600;
+    }
+    .cond-info-box {
+      background: rgba(196,82,26,0.06);
+      border: 1px solid rgba(196,82,26,0.2);
+      padding: 2rem 2.25rem; margin-top: 2.5rem;
+    }
+    .cond-info-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 400; font-style: italic;
+      color: #f0e6d0; line-height: 1.65;
+    }
+    .cond-info-box strong { font-style: normal; color: #c4521a; font-weight: 500; }
+
+    /* ─── Section header ─────────────────────────────────── */
+    .section-header { text-align: center; margin-bottom: 4.5rem; }
+    .section-header .heading-lg { font-size: clamp(2.6rem, 4vw, 4rem); color: #f0e6d0; margin-bottom: 1rem; }
+    .section-header p { font-size: 1rem; color: #b5ab94; max-width: 500px; margin: 0 auto; }
+
+    /* ─── Spaces ─────────────────────────────────────────── */
+    #espacios { padding: 7rem 0; background: #1e2410; }
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(196,82,26,0.08);
+    }
+    .space-card {
+      background: #1e2410; overflow: hidden; cursor: pointer;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .space-card:hover { transform: translateY(-3px); z-index: 2; }
+    .space-card-img { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+    .space-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+      filter: brightness(0.88) saturate(0.85);
+    }
+    .space-card:hover .space-card-img img { transform: scale(1.04); filter: brightness(0.95) saturate(0.9); }
+    .space-card-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(22,26,12,0.75) 0%, rgba(22,26,12,0.1) 55%, transparent 100%);
+    }
+    /* Full-width first card */
+    .space-card--hero { grid-column: 1 / -1; }
+    .space-card--hero .space-card-img { aspect-ratio: 21/7; }
+    .space-card-img--duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .space-card-img--duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Last card (estacionamiento) — regular width, just positioned last */
+    .space-card-body { padding: 1.6rem 1.75rem 1.8rem; }
+    .space-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight: 500;
+      color: #f0e6d0; margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+    .space-card--hero .space-card-name { font-size: 1.8rem; }
+    .space-card-meta {
+      display: flex; gap: 1.2rem;
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #7a8a42;
+      margin-bottom: 1rem;
+    }
+    .space-card-meta span { display: flex; align-items: center; gap: 0.35rem; }
+    .space-card-uses { font-size: 0.82rem; color: #b5ab94; line-height: 1.65; }
+    .space-card-uses ul { list-style: none; }
+    .space-card-uses li::before { content: '—'; color: #c4521a; margin-right: 0.45rem; }
+    .space-card-cta {
+      display: inline-block; margin-top: 1.4rem;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: #c4521a; text-decoration: none;
+      border-bottom: 1px solid rgba(196,82,26,0.35);
+      padding-bottom: 1px; cursor: pointer;
+      background: none; border-top: none; border-left: none; border-right: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .space-card-cta:hover { color: #d96328; border-color: #d96328; }
+    /* Hero card body layout for wide card */
+    .space-card--hero .space-card-body {
+      display: flex; gap: 3rem; align-items: flex-start;
+      padding: 2rem 2.5rem 2.2rem;
+    }
+    .space-card--hero .space-card-body > div { flex: 1; }
+
+    /* ─── Plano ───────────────────────────────────────────── */
+    #plano { padding: 7rem 0; background: #161a0c; }
+    .plano-wrap {
+      max-width: 1100px; margin: 0 auto;
+      border: 1px solid rgba(196,82,26,0.15);
+      background: rgba(30,36,16,0.5);
+      overflow: hidden;
+    }
+    .plano-header {
+      padding: 1.6rem 2.5rem;
+      border-bottom: 1px solid rgba(196,82,26,0.12);
+      background: rgba(196,82,26,0.04);
+      display: flex; align-items: center; gap: 1.2rem;
+    }
+    .plano-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-weight: 500;
+      color: #f0e6d0; letter-spacing: -0.01em;
+    }
+    .plano-header p { font-size: 0.8rem; color: #7a8a42; margin-top: 0.2rem; }
+    .plano-img-wrap { padding: 2rem; }
+    .plano-img-wrap img {
+      width: 100%; height: auto; display: block;
+      border: 1px solid rgba(240,230,208,0.08);
+    }
+    .plano-note {
+      padding: 1rem 2.5rem 1.5rem;
+      font-size: 0.75rem; color: #7a8a42; font-style: italic;
+    }
+
+    /* ─── Conditions ─────────────────────────────────────── */
+    #condiciones { padding: 7rem 0; }
+    .cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .cond-block h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 500; color: #f0e6d0; margin: 1rem 0 0.9rem; }
+    .cond-list { list-style: none; }
+    .cond-list li { font-size: 0.9rem; color: #b5ab94; padding: 0.7rem 0; border-bottom: 1px solid rgba(240,230,208,0.06); display: flex; gap: 0.75rem; align-items: flex-start; line-height: 1.6; }
+    .cond-list li:last-child { border-bottom: none; }
+    .cond-list li span.icon { color: #c4521a; font-size: 0.9rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .cond-prohibited li span.icon { color: #7a8a42; }
+
+    /* ─── Pagos ──────────────────────────────────────────── */
+    #pagos { padding: 7rem 0; background: #1e2410; }
+    .pagos-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px; background: rgba(196,82,26,0.08);
+      margin-top: 3.5rem;
+    }
+    .pago-card {
+      background: #1e2410; padding: 2.2rem 2.4rem; position: relative;
+    }
+    .pago-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: linear-gradient(to bottom, #c4521a, transparent);
+    }
+    .pago-card-icon { font-size: 1.3rem; margin-bottom: 0.9rem; color: #c4521a; }
+    .pago-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 500; color: #f0e6d0; margin-bottom: 1rem; }
+    .data-row { display: flex; gap: 0.6rem; font-size: 0.83rem; margin-bottom: 0.45rem; align-items: baseline; }
+    .data-row .key { color: #7a8a42; min-width: 100px; font-size: 0.72rem; letter-spacing: 0.06em; flex-shrink: 0; }
+    .data-row .val { color: #f0e6d0; font-weight: 500; }
+    .pago-note { font-size: 0.78rem; color: #b5ab94; margin-top: 1rem; line-height: 1.6; }
+    /* Mercantil QR integration */
+    .mercantil-block {
+      background: #1e2410; padding: 2.2rem 2.4rem;
+      grid-column: 1 / -1;
+      position: relative;
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .mercantil-block::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: linear-gradient(to bottom, #c4521a, transparent);
+    }
+    .mercantil-qr-frame {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .mercantil-qr-frame img {
+      width: 180px; height: 180px; object-fit: cover;
+      object-position: center 60%;
+      /* Blend the white background into the dark surface */
+      mix-blend-mode: multiply;
+      filter: sepia(0.15) contrast(1.1) brightness(0.92);
+      border: none;
+    }
+    .mercantil-qr-outer {
+      padding: 10px;
+      background: #2d3418;
+      border: 1px solid rgba(196,82,26,0.25);
+      position: relative;
+    }
+    .mercantil-qr-outer::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(196,82,26,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .mercantil-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 500; color: #f0e6d0; margin-bottom: 0.4rem; }
+    .mercantil-info .subtitle { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c4521a; margin-bottom: 1.2rem; }
+    .mercantil-info .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 2rem; }
+    .pagos-note-box {
+      margin-top: 2px; padding: 1.5rem 2rem;
+      background: #1e2410; position: relative;
+    }
+    .pagos-note-box::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: linear-gradient(to bottom, rgba(122,138,66,0.6), transparent);
+    }
+    .pagos-note-box p { font-size: 0.84rem; color: #b5ab94; line-height: 1.7; }
+    .pagos-note-box strong { color: #c4521a; }
+    .pagos-contact { margin-top: 2.5rem; padding: 1.4rem 2rem; border: 1px solid rgba(196,82,26,0.15); background: rgba(196,82,26,0.04); }
+    .pagos-contact p { font-size: 0.84rem; color: #b5ab94; line-height: 1.8; }
+    .pagos-contact strong { color: #f0e6d0; }
+    .pagos-contact a { color: #7a8a42; text-decoration: none; }
+    .pagos-contact a:hover { color: #f0e6d0; }
+
+    /* ─── Donativos ──────────────────────────────────────── */
+    #donativos { padding: 8rem 0; position: relative; overflow: hidden; }
+    .donativos-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 15% 50%, rgba(196,82,26,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 80% at 85% 30%, rgba(122,138,66,0.05) 0%, transparent 65%),
+        #161a0c;
+    }
+    .donativos-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1px 1fr;
+      gap: 0; align-items: center;
+    }
+    .donativos-text { padding-right: 5rem; }
+    .donativos-text .heading-lg { font-size: clamp(2.2rem, 3.5vw, 3.4rem); color: #f0e6d0; margin: 1.2rem 0 1.5rem; }
+    .donativos-text p { font-size: 1rem; color: #b5ab94; line-height: 1.8; margin-bottom: 1.1rem; }
+    .donativos-text p strong { color: #f0e6d0; font-weight: 500; }
+    .donativos-sep { background: rgba(196,82,26,0.2); align-self: stretch; }
+    .donativos-qr { padding-left: 5rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    /* Large QR — show only the QR code portion of the full image */
+    .qr-container {
+      position: relative; width: 300px; max-width: 100%;
+      border: 1px solid rgba(196,82,26,0.25);
+      background: #fff;
+      padding: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 0 6px rgba(30,36,16,1);
+    }
+    .qr-container img {
+      width: 100%; height: auto; display: block;
+      mix-blend-mode: multiply;
+    }
+    .qr-data { margin-top: 1.8rem; width: 100%; }
+    .qr-data .data-row { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 0.35rem; font-size: 0.82rem; }
+    .qr-data .key { color: #7a8a42; }
+    .qr-data .val { color: #f0e6d0; font-weight: 500; }
+    .qr-caption { font-size: 0.7rem; color: #b5ab94; margin-top: 1.2rem; line-height: 1.65; max-width: 300px; }
+
+    /* ─── Form ───────────────────────────────────────────── */
+    #formulario { padding: 8rem 0; background: #1e2410; }
+    .form-header { text-align: center; margin-bottom: 4rem; }
+    .form-header .heading-lg { font-size: clamp(2.4rem, 3.5vw, 3.8rem); color: #f0e6d0; margin: 1rem 0; }
+    .form-header p { font-size: 1rem; color: #b5ab94; max-width: 480px; margin: 0 auto; }
+    .form-wrap { max-width: 820px; margin: 0 auto; }
+    .form-section { margin-bottom: 3rem; border: 1px solid rgba(240,230,208,0.07); background: rgba(22,26,12,0.5); }
+    .form-section-header { padding: 1.4rem 2rem; border-bottom: 1px solid rgba(240,230,208,0.07); background: rgba(196,82,26,0.05); display: flex; align-items: center; gap: 1rem; }
+    .form-section-number { width: 28px; height: 28px; background: #c4521a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; border-radius: 1px; }
+    .form-section-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: #f0e6d0; letter-spacing: -0.01em; }
+    .form-section-body { padding: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+    .form-row.single { grid-template-columns: 1fr; }
+    .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+    .form-field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .form-field label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7a8a42; }
+    .form-field label span.req { color: #c4521a; margin-left: 2px; }
+    .form-field input, .form-field select, .form-field textarea {
+      background: rgba(22,26,12,0.7); border: 1px solid rgba(240,230,208,0.12);
+      color: #f0e6d0; padding: 0.8rem 1rem;
+      font-size: 0.92rem; font-family: 'Inter', sans-serif;
+      border-radius: 1px; transition: border-color 0.2s, background 0.2s;
+      width: 100%; -webkit-appearance: none;
+    }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(181,171,148,0.4); }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      outline: none; border-color: rgba(196,82,26,0.55); background: rgba(22,26,12,0.9);
+    }
+    .form-field input.error, .form-field select.error, .form-field textarea.error {
+      border-color: rgba(196,82,26,0.7); background: rgba(196,82,26,0.04);
+    }
+    .form-field .error-msg { font-size: 0.7rem; color: #c4521a; display: none; }
+    .form-field.has-error .error-msg { display: block; }
+    .form-field textarea { resize: vertical; min-height: 100px; }
+    .form-field select option { background: #1e2410; color: #f0e6d0; }
+    .form-field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c4521a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem;
+    }
+    /* ─── Custom radio / checkbox ────────────────────────── */
+    .radio-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.35rem; }
+    .radio-group label {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 0.85rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+      color: #b5ab94; cursor: pointer;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(196,82,26,0.22);
+      border-radius: 2px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .radio-group label:has(input:checked) {
+      border-color: #c4521a; color: #f0e6d0; background: rgba(196,82,26,0.1);
+    }
+    .radio-group input[type="radio"] {
+      appearance: none; -webkit-appearance: none;
+      width: 14px; height: 14px; flex-shrink: 0;
+      border: 1.5px solid rgba(196,82,26,0.4);
+      background: rgba(22,26,12,0.7);
+      position: relative; border-radius: 1px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .radio-group input[type="radio"]:checked {
+      background: #c4521a; border-color: #c4521a;
+    }
+    .radio-group input[type="radio"]:checked::after {
+      content: '✕'; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      color: #fff; font-size: 8px; font-weight: 800; line-height: 1;
+    }
+    .check-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.35rem; }
+    .check-group label {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 0.85rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+      color: #b5ab94; cursor: pointer;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(196,82,26,0.22);
+      border-radius: 2px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .check-group label:has(input:checked) {
+      border-color: #c4521a; color: #f0e6d0; background: rgba(196,82,26,0.1);
+    }
+    .check-group input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      width: 14px; height: 14px; flex-shrink: 0;
+      border: 1.5px solid rgba(196,82,26,0.4);
+      background: rgba(22,26,12,0.7);
+      position: relative; border-radius: 1px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .check-group input[type="checkbox"]:checked {
+      background: #c4521a; border-color: #c4521a;
+    }
+    .check-group input[type="checkbox"]:checked::after {
+      content: '✕'; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      color: #fff; font-size: 8px; font-weight: 800; line-height: 1;
+    }
+    .form-submit-area { margin-top: 2.5rem; text-align: center; }
+    .form-submit-area .btn-primary { font-size: 0.75rem; padding: 1rem 3rem; width: 100%; max-width: 380px; justify-content: center; }
+    .form-privacy { font-size: 0.72rem; color: #7a8a42; margin-top: 1.2rem; text-align: center; line-height: 1.6; }
+    #form-error {
+      display: none; background: rgba(196,82,26,0.1);
+      border: 1px solid rgba(196,82,26,0.3);
+      padding: 1rem 1.5rem; margin-top: 1.5rem;
+      font-size: 0.85rem; color: #f0e6d0; text-align: center;
+    }
+    .mt-label { margin-top: 0.5rem; }
+
+    /* ─── Thank You ───────────────────────────────────────── */
+    #thank-you {
+      display: none; min-height: 100vh; background: #161a0c;
+      position: fixed; inset: 0; z-index: 200;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    #thank-you.active { display: flex; }
+    .ty-inner { max-width: 640px; }
+    .ty-icon { width: 72px; height: 72px; border: 2px solid rgba(196,82,26,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2.5rem; background: rgba(196,82,26,0.06); }
+    .ty-icon svg { width: 32px; height: 32px; stroke: #c4521a; fill: none; stroke-width: 1.5; }
+    .ty-eyebrow { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #c4521a; margin-bottom: 1.2rem; }
+    .ty-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 300; color: #f0e6d0; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1.5rem; }
+    .ty-body { font-size: 1rem; color: #b5ab94; line-height: 1.8; margin-bottom: 2.5rem; }
+    .ty-divider { width: 60px; height: 1px; background: rgba(196,82,26,0.3); margin: 2.5rem auto; }
+    .ty-donate-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #7a8a42; margin-bottom: 0.8rem; }
+    .ty-donate-text { font-size: 0.92rem; color: #b5ab94; margin-bottom: 1.8rem; line-height: 1.7; }
+    .ty-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ─── Footer ─────────────────────────────────────────── */
+    footer { background: #0f1208; border-top: 1px solid rgba(196,82,26,0.12); padding: 4rem 0 2.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+    .footer-brand img { height: 52px; margin-bottom: 1.2rem; }
+    .footer-brand p { font-size: 0.82rem; color: #7a8a42; line-height: 1.7; max-width: 240px; }
+    .footer-col h4 { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #c4521a; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.65rem; }
+    .footer-col ul li a, .footer-col ul li span { font-size: 0.85rem; color: #7a8a42; text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: #f0e6d0; }
+    .footer-bottom { border-top: 1px solid rgba(240,230,208,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 0.72rem; color: #4a5230; letter-spacing: 0.06em; }
+    .footer-bottom a { color: #7a8a42; text-decoration: none; }
+    .footer-bottom a:hover { color: #f0e6d0; }
+
+    /* ─── Spinners ─────────────────────────────────────────── */
+    .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(240,230,208,0.3); border-top-color: #f0e6d0; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.65rem; }
+    }
+    @media (max-width: 960px) {
+      .intro-grid, .cond-grid, .donativos-inner, .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pagos-layout { grid-template-columns: 1fr; }
+      .mercantil-block { grid-template-columns: 1fr; gap: 1.5rem; }
+      .donativos-sep { display: none; }
+      .donativos-text { padding-right: 0; }
+      .donativos-qr { padding-left: 0; }
+      .spaces-grid { grid-template-columns: 1fr 1fr; }
+      .space-card--hero { grid-column: 1 / -1; }
+      .space-card--hero .space-card-img { aspect-ratio: 16/7; }
+      .space-card--hero .space-card-body { flex-direction: column; gap: 0; }
+      .nav-links { display: none; }
+      #nav-toggle { display: flex; flex-direction: column; }
+      .form-row.triple { grid-template-columns: 1fr 1fr; }
+      .mercantil-info .data-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .spaces-grid { grid-template-columns: 1fr; }
+      .space-card--hero { grid-column: span 1; }
+      .space-card--hero .space-card-img { aspect-ratio: 4/3; }
+      .form-row, .form-row.triple { grid-template-columns: 1fr; }
+      .intro-stats { grid-template-columns: 1fr 1fr; }
+      .hero-logo { max-width: 88vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAV — sin logo duplicado
+═══════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      Quinta <span>de Anauco</span>
+    </a>
+    <div class="nav-links">
+      <a href="#hero">Inicio</a>
+      <a href="#intro">El Museo</a>
+      <a href="#espacios">Espacios</a>
+      <a href="#plano">Plano</a>
+      <a href="#condiciones">Condiciones</a>
+      <a href="#pagos">Pagos</a>
+      <a href="#donativos">Donativos</a>
+      <a href="#formulario" class="nav-cta">Solicitar Espacio</a>
+    </div>
+    <button id="nav-toggle" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="mobile-menu" role="menu">
+    <a href="#hero" role="menuitem">Inicio</a>
+    <a href="#intro" role="menuitem">El Museo</a>
+    <a href="#espacios" role="menuitem">Espacios</a>
+    <a href="#plano" role="menuitem">Plano</a>
+    <a href="#condiciones" role="menuitem">Condiciones</a>
+    <a href="#pagos" role="menuitem">Pagos</a>
+    <a href="#donativos" role="menuitem">Donativos</a>
+    <a href="#formulario" class="nav-cta" role="menuitem">Solicitar Espacio</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════
+     HERO — logo centrado, sin duplicado
+═══════════════════════════════════════ -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <!-- Logo principal único y bien centrado -->
+    <img
+      src="logo_quinta_anauco.jpg"
+      alt="Asociación Venezolana Amigos del Arte Colonial — Museo de Arte Colonial Quinta de Anauco"
+      class="hero-logo"
+    />
+    <p class="hero-eyebrow">Espacios para Eventos · Caracas, Venezuela</p>
+    <h1 id="hero-title" class="hero-title">
+      Donde el <em>arte colonial</em><br>sigue respirando
+    </h1>
+    <p class="hero-sub">
+      El Museo Quinta de Anauco abre sus puertas patrimoniales para eventos sociales,
+      culturales y corporativos en un entorno histórico inigualable.
+    </p>
+    <div class="hero-actions">
+      <a href="#espacios" class="btn-primary">Ver Espacios Disponibles</a>
+      <a href="#formulario" class="btn-outline">Solicitar Cotización</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <svg width="14" height="20" viewBox="0 0 14 20" fill="none">
+      <rect x="1" y="1" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="7" y1="5" x2="7" y2="9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     EL MUSEO
+═══════════════════════════════════════ -->
+<section id="intro" class="section">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p class="label-caps">El Museo</p>
+        <h2 class="heading-lg" style="font-size:clamp(2.2rem,3.5vw,3.2rem); color:#f0e6d0; margin:1rem 0 1.5rem;">
+          Un patrimonio vivo<br>al servicio de la cultura
+        </h2>
+        <p>
+          La <strong>Quinta de Anauco</strong>, sede del Museo de Arte Colonial de Caracas,
+          es una de las casas coloniales mejor conservada de Venezuela.
+          Su arquitectura, jardines y colección la convierten en un marco único
+          para eventos que merezcan trascender.
+        </p>
+        <p>
+          La institución, administrada por la <strong>Asociación Venezolana Amigos del Arte
+          Colonial (AVAAC)</strong>, abre sus puertas para que su celebración forme parte
+          de una historia de siglos.
+        </p>
+        <p>
+          Ubicada en <strong>Avenida Panteón, San Bernardino</strong>, diagonal al Hospital
+          Clínicas Caracas, en el corazón de la ciudad.
+        </p>
+        <div class="divider" style="margin-top:2rem;"></div>
+        <div style="margin-top:1.6rem; display:flex; flex-direction:column; gap:0.6rem;">
+          <div style="display:flex; align-items:baseline; gap:0.6rem;">
+            <span style="font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:#c4521a; font-weight:600; white-space:nowrap;">Telf. y WhatsApp</span>
+            <span style="font-size:0.95rem; color:#f0e6d0; font-weight:500; letter-spacing:0.02em;">+58 412 426 28 26</span>
+          </div>
+          <div style="display:flex; align-items:baseline; gap:0.6rem;">
+            <span style="font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:#c4521a; font-weight:600; white-space:nowrap;">Correos</span>
+            <span style="display:flex; flex-direction:column; gap:0.2rem;">
+              <a href="mailto:museoquintadeanauco@gmail.com" style="font-size:0.83rem; color:#b5ab94; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#f0e6d0'" onmouseout="this.style.color='#b5ab94'">museoquintadeanauco@gmail.com</a>
+              <a href="mailto:eventosquintadeanauco@gmail.com" style="font-size:0.83rem; color:#b5ab94; text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#f0e6d0'" onmouseout="this.style.color='#b5ab94'">eventosquintadeanauco@gmail.com</a>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="intro-stats">
+          <div class="intro-stat">
+            <span class="intro-stat-number">7</span>
+            <span class="intro-stat-label">Espacios disponibles</span>
+          </div>
+          <div class="intro-stat">
+            <span class="intro-stat-number">200</span>
+            <span class="intro-stat-label">Personas máx.</span>
+          </div>
+          <div class="intro-stat">
+            <div class="intro-stat-icon">
+              <svg width="36" height="36" viewBox="0 0 42 42" fill="none" stroke="#c4521a" stroke-width="1.4" aria-hidden="true">
+                <rect x="4" y="8" width="34" height="30" rx="2"/>
+                <line x1="4" y1="17" x2="38" y2="17"/>
+                <line x1="13" y1="4" x2="13" y2="12"/>
+                <line x1="29" y1="4" x2="29" y2="12"/>
+                <rect x="10" y="22" width="5" height="4" rx="0.5" fill="#c4521a" stroke="none"/>
+                <rect x="18.5" y="22" width="5" height="4" rx="0.5" fill="#c4521a" stroke="none"/>
+                <rect x="27" y="22" width="5" height="4" rx="0.5" stroke="none" fill="rgba(196,82,26,0.4)"/>
+                <rect x="10" y="29" width="5" height="4" rx="0.5" fill="#c4521a" stroke="none"/>
+                <rect x="18.5" y="29" width="5" height="4" rx="0.5" fill="#c4521a" stroke="none"/>
+                <rect x="27" y="29" width="5" height="4" rx="0.5" fill="#c4521a" stroke="none"/>
+              </svg>
+            </div>
+            <span class="intro-stat-label">Mar – Dom</span>
+          </div>
+          <div class="intro-stat">
+            <!-- "más de 2 siglos" en lugar de infinito -->
+            <span class="intro-stat-number sm">más de<br>2 siglos</span>
+            <span class="intro-stat-label">de historia</span>
+          </div>
+        </div>
+        <div class="cond-info-box" style="margin-top:1.5px;">
+          <p>
+            "Somos un museo que alquila sus espacios. El entorno tiene
+            <strong>valor patrimonial</strong> y debe ser tratado con respeto."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     ESPACIOS — sin precios, orden correcto
+     1ª fila: Patio Interno (fila completa)
+     Últimas: Estacionamiento
+═══════════════════════════════════════ -->
+<section id="espacios" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="label-caps">Nuestros Espacios</p>
+      <h2 class="heading-lg">Siete escenarios patrimoniales</h2>
+      <p>Cada espacio tiene personalidad propia. Todos comparten la misma historia.</p>
+    </div>
+
+    <div class="spaces-grid">
+
+      <!-- ① PATIO INTERNO — FILA COMPLETA — PRIMER LUGAR -->
+      <!-- IMAGEN: Reemplazar src con foto real del Patio Interno / Patio de las Taparas cuando esté disponible -->
+      <article class="space-card space-card--hero" onclick="selectSpace('Patio Interno / Patio de las Taparas y Corredores')">
+        <div class="space-card-img space-card-img--duo">
+          <img src="patio_interno.png" alt="Patio Interno — Quinta de Anauco" loading="lazy" />
+          <img src="patio_interno_2.jpeg" alt="Patio de las Taparas y Corredores — Quinta de Anauco" loading="lazy" />
+        </div>
+        <div class="space-card-body">
+          <div>
+            <h3 class="space-card-name">Patio Interno / Patio de las Taparas y Corredores</h3>
+            <div class="space-card-meta">
+              <span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 13h12M4 13V7l4-4 4 4v6"/></svg>
+                Semi-exterior colonial
+              </span>
+              <span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 1.5"/></svg>
+                Hasta 200 personas
+              </span>
+            </div>
+          </div>
+          <div>
+            <div class="space-card-uses">
+              <ul>
+                <li>Brindis, cocteles y pequeños recitales</li>
+                <li>Charlas y presentaciones especiales</li>
+                <li>Dinámicas de grupo al aire libre</li>
+              </ul>
+            </div>
+            <button class="space-card-cta" aria-label="Solicitar Patio Interno">Solicitar este espacio →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ② Jardín Principal -->
+      <article class="space-card" onclick="selectSpace('Jardín Principal')">
+        <div class="space-card-img">
+          <img src="jardin_principal.png" alt="Jardín Principal — Quinta de Anauco" loading="lazy" />
+        </div>
+        <div class="space-card-body">
+          <h3 class="space-card-name">Jardín Principal</h3>
+          <div class="space-card-meta">
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/><path d="M13.5 8c0 4.5-5.5 7.5-5.5 7.5S2.5 12.5 2.5 8a5.5 5.5 0 0111 0z"/></svg>
+              Exterior jardín
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 1.5"/></svg>
+              Hasta 120 personas
+            </span>
+          </div>
+          <div class="space-card-uses">
+            <ul>
+              <li>Brindis y cocteles</li>
+              <li>Meriendas y desfiles pequeños</li>
+              <li>Dinámicas de grupo</li>
+            </ul>
+          </div>
+          <button class="space-card-cta" aria-label="Solicitar Jardín Principal">Solicitar este espacio →</button>
+        </div>
+      </article>
+
+      <!-- ③ Salón de Usos Múltiples -->
+      <article class="space-card" onclick="selectSpace('Salón de Usos Múltiples')">
+        <div class="space-card-img">
+          <img src="salon_de_usos_multiples.jpeg" alt="Salón de Usos Múltiples — Quinta de Anauco" loading="lazy" />
+        </div>
+        <div class="space-card-body">
+          <h3 class="space-card-name">Salón de Usos Múltiples</h3>
+          <div class="space-card-meta">
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1"/></svg>
+              Interior techado
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 1.5"/></svg>
+              Hasta 120 personas
+            </span>
+          </div>
+          <div class="space-card-uses">
+            <ul>
+              <li>Seminarios y convenciones</li>
+              <li>Conciertos y charlas</li>
+              <li>Proyecciones — A/V completo incluido</li>
+            </ul>
+          </div>
+          <button class="space-card-cta" aria-label="Solicitar Salón">Solicitar este espacio →</button>
+        </div>
+      </article>
+
+      <!-- ④ Caballeriza -->
+      <article class="space-card" onclick="selectSpace('Caballeriza')">
+        <div class="space-card-img">
+          <img src="caballeriza.png" alt="Caballeriza — Quinta de Anauco" loading="lazy" />
+        </div>
+        <div class="space-card-body">
+          <h3 class="space-card-name">Caballeriza</h3>
+          <div class="space-card-meta">
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 13h12M4 13V7l4-4 4 4v6"/></svg>
+              Semi-exterior colonial
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 1.5"/></svg>
+              Hasta 90 personas
+            </span>
+          </div>
+          <div class="space-card-uses">
+            <ul>
+              <li>Brindis y cocteles</li>
+              <li>Celebraciones íntimas</li>
+              <li>Instalación de toldos y festejos</li>
+            </ul>
+          </div>
+          <button class="space-card-cta" aria-label="Solicitar Caballeriza">Solicitar este espacio →</button>
+        </div>
+      </article>
+
+      <!-- ⑤ Empedrado -->
+      <article class="space-card" onclick="selectSpace('Empedrado')">
+        <div class="space-card-img">
+          <img src="empedrado.png" alt="Empedrado — Quinta de Anauco" loading="lazy" style="object-position: center 30%;" />
+        </div>
+        <div class="space-card-body">
+          <h3 class="space-card-name">Empedrado</h3>
+          <div class="space-card-meta">
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+              Exterior grande
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 1.5"/></svg>
+              150–200 personas
+            </span>
+          </div>
+          <div class="space-card-uses">
+            <ul>
+              <li>Conciertos al aire libre</li>
+              <li>Proyecciones de cine abierto</li>
+              <li>Cocteles y celebraciones grandes</li>
+            </ul>
+          </div>
+          <button class="space-card-cta" aria-label="Solicitar Empedrado">Solicitar este espacio →</button>
+        </div>
+      </article>
+
+      <!-- ⑥ Jardín Lateral -->
+      <article class="space-card" onclick="selectSpace('Jardín Lateral')">
+        <div class="space-card-img">
+          <img src="jardin_lateral.png" alt="Jardín Lateral — Quinta de Anauco" loading="lazy" />
+        </div>
+        <div class="space-card-body">
+          <h3 class="space-card-name">Jardín Lateral</h3>
+          <div class="space-card-meta">
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+              Exterior jardín amplio
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 1.5"/></svg>
+              150–200 personas
+            </span>
+          </div>
+          <div class="space-card-uses">
+            <ul>
+              <li>Cocteles y conciertos al aire libre</li>
+              <li>Proyecciones y cine bajo las estrellas</li>
+              <li>Dinámicas de grupo</li>
+            </ul>
+          </div>
+          <button class="space-card-cta" aria-label="Solicitar Jardín Lateral">Solicitar este espacio →</button>
+        </div>
+      </article>
+
+      <!-- ⑦ Estacionamiento — ÚLTIMO -->
+      <article class="space-card" onclick="selectSpace('Estacionamiento')">
+        <div class="space-card-img">
+          <img src="estacionamiento.png" alt="Estacionamiento — Quinta de Anauco" loading="lazy" />
+        </div>
+        <div class="space-card-body">
+          <h3 class="space-card-name">Estacionamiento</h3>
+          <div class="space-card-meta">
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="10" height="8" rx="1"/><path d="M1 9h2M13 9h2M5 12v2M11 12v2"/></svg>
+              Exterior amplio
+            </span>
+            <span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="5" width="12" height="8" rx="1"/><path d="M5 5V4a3 3 0 016 0v1"/></svg>
+              40 carros
+            </span>
+          </div>
+          <div class="space-card-uses">
+            <ul>
+              <li>Consultar disponibilidad y tarifas</li>
+              <li>Disponible para eventos especiales</li>
+            </ul>
+          </div>
+          <button class="space-card-cta" aria-label="Solicitar Estacionamiento">Solicitar información →</button>
+        </div>
+      </article>
+
+    </div><!-- /spaces-grid -->
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PLANO GUÍA DE LA CASA
+═══════════════════════════════════════ -->
+<section id="plano" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="heading-lg">Plano y Guía de la Casa</h2>
+    </div>
+    <div class="plano-wrap">
+      <div class="plano-img-wrap">
+        <img
+          src="PLANO GUIA CASA FINAL.jpeg"
+          alt="Plano y Guía de la Casa — Museo de Arte Colonial Quinta de Anauco — Planta Baja y Planta Alta con leyenda completa de salas"
+          loading="lazy"
+        />
+      </div>
+      <p class="plano-note">
+        Todos los muebles exhibidos son venezolanos, salvo mencionadas excepciones.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     CONDICIONES
+═══════════════════════════════════════ -->
+<section id="condiciones" class="section">
+  <div class="container">
+    <div style="margin-bottom:4rem;">
+      <p class="label-caps">Condiciones de Alquiler</p>
+      <h2 class="heading-lg" style="font-size:clamp(2.2rem,3.5vw,3.4rem); color:#f0e6d0; margin-top:1rem;">
+        Todo lo que necesitas saber
+      </h2>
+    </div>
+    <div class="cond-grid">
+      <div>
+        <div class="cond-block">
+          <p class="label-caps">Reserva y pago</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:500;color:#f0e6d0;margin:1rem 0 0.9rem;">Proceso de confirmación</h3>
+          <ul class="cond-list">
+            <li><span class="icon">◆</span><span>Se requiere el <strong style="color:#f0e6d0;">60% del monto total</strong> (IVA aparte) para confirmar la reserva.</span></li>
+            <li><span class="icon">◆</span><span>El día de reserva incluye montaje y desmontaje del evento.</span></li>
+            <li><span class="icon">◆</span><span>El alquiler <strong style="color:#f0e6d0;">incluye limpieza</strong> previa al evento.</span></li>
+            <li><span class="icon">◆</span><span>El 40% restante debe cancelarse con un día de anticipación al evento.</span></li>
+            <li><span class="icon">◆</span><span>El incumplimiento de horarios de instalación/desmontaje generará un recargo del 20% sobre el total.</span></li>
+          </ul>
+        </div>
+        <div class="cond-block" style="margin-top:2.5rem;">
+          <p class="label-caps">Servicios no disponibles</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:500;color:#f0e6d0;margin:1rem 0 0.9rem;">Lo que no ofrecemos</h3>
+          <ul class="cond-list cond-prohibited">
+            <li><span class="icon">—</span><span>Agencia de festejos propia</span></li>
+            <li><span class="icon">—</span><span>Servicio de Valet Parking</span></li>
+            <li><span class="icon">—</span><span>Planta eléctrica para eventos nocturnos</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="cond-block">
+          <p class="label-caps">Normas del espacio</p>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:500;color:#f0e6d0;margin:1rem 0 0.9rem;">Preservando el patrimonio</h3>
+          <ul class="cond-list">
+            <li><span class="icon">◆</span><span>Prohibido martillar, perforar, pintar o pegar en paredes y pisos.</span></li>
+            <li><span class="icon">◆</span><span>No se permite estacionar ni transitar en el Empedrado.</span></li>
+            <li><span class="icon">◆</span><span>No se permite el ingreso de camiones.</span></li>
+            <li><span class="icon">◆</span><span>Queda prohibido fotografiar o filmar las piezas de la colección para propaganda comercial.</span></li>
+            <li><span class="icon">◆</span><span>No se permite fumar dentro del recinto, ni entrar con bultos en la espalda.</span></li>
+            <li><span class="icon">◆</span><span>La basura debe ser recogida y retirada de las instalaciones al finalizar el evento.</span></li>
+          </ul>
+        </div>
+        <div class="cond-info-box" style="margin-top:2.5rem;">
+          <p>
+            Cuando por causas imputables al Museo se incumpla con los acuerdos,
+            el monto abonado será <strong>reintegrado en su totalidad</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     MÉTODOS DE PAGO — datos reales completos
+═══════════════════════════════════════ -->
+<section id="pagos" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="label-caps">Métodos de Pago</p>
+      <h2 class="heading-lg">Información para reservar y pagar</h2>
+      <p>Todas las transacciones a nombre de la Asociación Venezolana Amigos del Arte Colonial.</p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════
+         ZONA DE DATOS DE PAGO
+         Actualizar datos directamente aquí cuando cambien.
+    ════════════════════════════════════════════════ -->
+    <div class="pagos-layout">
+
+      <!-- Transferencia Bancaria -->
+      <div class="pago-card">
+        <div class="pago-card-icon">◈</div>
+        <h3>Transferencia Bancaria</h3>
+        <div class="data-row"><span class="key">A nombre de</span><span class="val">Asociación Venezolana Amigos del Arte Colonial</span></div>
+        <div class="data-row"><span class="key">Cta. Corriente</span><span class="val">0105-0699-91-1699136610</span></div>
+        <div class="data-row"><span class="key">Banco</span><span class="val">Mercantil</span></div>
+        <div class="data-row"><span class="key">RIF</span><span class="val">J-30338121-9</span></div>
+        <p class="pago-note">Envía el comprobante de pago a <strong style="color:#f0e6d0;">eventosquintadeanauco@gmail.com</strong> o al WhatsApp para confirmar tu reserva.</p>
+      </div>
+
+      <!-- Pago Móvil -->
+      <div class="pago-card">
+        <div class="pago-card-icon">◈</div>
+        <h3>Pago Móvil</h3>
+        <div class="data-row"><span class="key">Teléfono</span><span class="val">0412 426 28 26</span></div>
+        <div class="data-row"><span class="key">Banco</span><span class="val">Mercantil</span></div>
+        <div class="data-row"><span class="key">RIF</span><span class="val">J-30338121-9</span></div>
+        <div class="data-row"><span class="key">A nombre de</span><span class="val">Asoc. Vnzla. Amigos del Arte Colonial</span></div>
+        <p class="pago-note">Disponible entre todos los bancos nacionales. Confirmar el número antes de realizar el pago.</p>
+      </div>
+
+      <!-- Zelle -->
+      <div class="pago-card">
+        <div class="pago-card-icon">◈</div>
+        <h3>Zelle</h3>
+        <div class="data-row"><span class="key">Información</span><span class="val" style="color:#b5ab94;font-style:italic;">Preguntar al WhatsApp</span></div>
+        <p class="pago-note">Para pagos desde el exterior. Consulta el correo o datos Zelle directamente via WhatsApp: <strong style="color:#f0e6d0;">+58 412 426 28 26</strong></p>
+      </div>
+
+      <!-- Efectivo -->
+      <div class="pago-card">
+        <div class="pago-card-icon">◈</div>
+        <h3>Efectivo</h3>
+        <div class="data-row"><span class="key">Divisas</span><span class="val">USD / EUR aceptados</span></div>
+        <p class="pago-note">El pago en efectivo debe coordinarse directamente con el museo. Consultar disponibilidad y proceso de entrega.</p>
+      </div>
+
+    </div>
+    <!-- /ZONA DE DATOS DE PAGO -->
+
+    <div class="pagos-contact">
+      <p>
+        <strong>Importante:</strong> Todo pago debe confirmarse enviando el comprobante.<br>
+        <strong style="color:#f0e6d0;">Telf. y WhatsApp:</strong> +58 412 426 28 26 &nbsp;·&nbsp;
+        <a href="mailto:eventosquintadeanauco@gmail.com" style="color:#7a8a42;">eventosquintadeanauco@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     HAZTE AMIGO — Donativos
+═══════════════════════════════════════ -->
+<section id="donativos" class="section">
+  <div class="donativos-bg"></div>
+  <div class="container">
+    <div class="donativos-inner">
+      <div class="donativos-text">
+        <p class="label-caps">Apoyo al Patrimonio</p>
+        <h2 class="heading-lg">
+          HAZTE AMIGO
+        </h2>
+        <p>
+          La Quinta de Anauco no es solo un museo. Es uno de los últimos custodios
+          vivos del arte y la arquitectura colonial venezolana. Su conservación
+          depende de quienes entienden que <strong>preservar el pasado es construir
+          el futuro</strong>.
+        </p>
+        <p>
+          Con tu donativo contribuyes directamente a la restauración de obras,
+          el mantenimiento de los jardines históricos, los programas educativos
+          y la permanencia de este espacio cultural para las próximas generaciones.
+        </p>
+        <p>
+          Cualquier aporte, por pequeño que sea, es un acto de memoria colectiva.
+          <strong>Gracias por hacer posible que el arte colonial siga respirando.</strong>
+        </p>
+        <div style="margin-top:2rem;">
+          <a href="#formulario" class="btn-outline" style="display:inline-flex;">
+            También puedes alquilar un espacio
+          </a>
+        </div>
+      </div>
+
+      <div class="donativos-sep"></div>
+
+      <div class="donativos-qr">
+        <p style="font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:#7a8a42; margin-bottom:1.4rem;">
+          Escanea para donar vía Tpago
+        </p>
+        <!-- QR más grande con mejor integración visual -->
+        <div class="qr-container">
+          <img
+            src="cuenta_mercantil_donativos.JPG"
+            alt="QR Tpago — Donativos Museo Quinta de Anauco"
+          />
+        </div>
+        <div class="qr-data">
+          <div class="data-row"><span class="key">Empresa:</span><span class="val">ASOC VNZLA AMIGA DEL ARTE CO</span></div>
+          <div class="data-row"><span class="key">RIF:</span><span class="val">J-30338121-9</span></div>
+          <div class="data-row"><span class="key">Banco:</span><span class="val">Mercantil</span></div>
+          <div class="data-row"><span class="key">Telf.:</span><span class="val">0412 426 28 26</span></div>
+        </div>
+        <p class="qr-caption">
+          Por seguridad, confirma que el QR corresponde a
+          "ASOC VNZLA AMIGA DEL ARTE CO" antes de realizar tu donación.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FORMULARIO — sin precios, webhook corregido
+═══════════════════════════════════════ -->
+<section id="formulario" class="section">
+  <div class="container">
+    <div class="form-header">
+      <p class="label-caps">Solicitud de Espacio</p>
+      <h2 class="heading-lg">Reserva tu fecha</h2>
+      <p>
+        Completa el formulario y nos pondremos en contacto contigo a la brevedad
+        para confirmar disponibilidad y condiciones.
+      </p>
+    </div>
+
+    <div class="form-wrap">
+      <form id="solicitud-form" novalidate>
+
+        <!-- 1 · Datos del Solicitante -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-number">1</div>
+            <span class="form-section-title">Datos del Solicitante</span>
+          </div>
+          <div class="form-section-body">
+            <div class="form-row">
+              <div class="form-field" id="field-nombre">
+                <label for="nombre">Nombre y Apellido <span class="req">*</span></label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. María González" autocomplete="name" />
+                <span class="error-msg">Por favor ingresa tu nombre completo.</span>
+              </div>
+              <div class="form-field" id="field-cedula">
+                <label for="cedula">Cédula de Identidad <span class="req">*</span></label>
+                <input type="text" id="cedula" name="cedula" placeholder="Ej. V-12.345.678" />
+                <span class="error-msg">Por favor ingresa tu cédula de identidad.</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field" id="field-telefono">
+                <label for="telefono">Teléfono de contacto <span class="req">*</span></label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej. +58 412-000-0000" autocomplete="tel" />
+                <span class="error-msg">Por favor ingresa tu número de teléfono.</span>
+              </div>
+              <div class="form-field" id="field-correo">
+                <label for="correo">Correo Electrónico <span class="req">*</span></label>
+                <input type="email" id="correo" name="correo" placeholder="Ej. maria@correo.com" autocomplete="email" />
+                <span class="error-msg">Por favor ingresa un correo electrónico válido.</span>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="form-field">
+                <label for="institucion">Institución o empresa que representa</label>
+                <input type="text" id="institucion" name="institucion" placeholder="Nombre de la empresa u organización (opcional)" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 · Datos del Evento -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-number">2</div>
+            <span class="form-section-title">Datos del Evento</span>
+          </div>
+          <div class="form-section-body">
+            <div class="form-row single">
+              <div class="form-field" id="field-descripcion">
+                <label for="descripcion">Descripción de la actividad <span class="req">*</span></label>
+                <textarea id="descripcion" name="descripcion" rows="3" placeholder="Describe brevemente el tipo de evento, su propósito y características principales."></textarea>
+                <span class="error-msg">Por favor describe la actividad.</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field" id="field-fines_comerciales">
+                <label>¿Tiene fines comerciales? <span class="req">*</span></label>
+                <div class="radio-group mt-label">
+                  <label><input type="radio" name="fines_comerciales" value="Si" /> Sí</label>
+                  <label><input type="radio" name="fines_comerciales" value="No" /> No</label>
+                </div>
+                <span class="error-msg">Por favor selecciona una opción.</span>
+              </div>
+              <div class="form-field" id="field-cantidad_personas">
+                <label for="cantidad_personas">Cantidad de personas <span class="req">*</span></label>
+                <input type="number" id="cantidad_personas" name="cantidad_personas" min="1" max="300" placeholder="Incluye invitados, servicio y organizadores" />
+                <span class="error-msg">Por favor indica la cantidad de personas.</span>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="form-field">
+                <label for="empresas_apoyo">Empresas de apoyo externas</label>
+                <input type="text" id="empresas_apoyo" name="empresas_apoyo" placeholder="Ej. Catering: XYZ, Sonido: ABC, Iluminación: ---" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 · Espacio y Fechas — sin precios -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-number">3</div>
+            <span class="form-section-title">Espacio y Fechas</span>
+          </div>
+          <div class="form-section-body">
+            <div class="form-row">
+              <div class="form-field" id="field-espacio">
+                <label for="espacio">Espacio solicitado <span class="req">*</span></label>
+                <select id="espacio" name="espacio">
+                  <option value="">Selecciona un espacio</option>
+                  <option value="Patio Interno / Patio de las Taparas y Corredores">Patio Interno / Patio de las Taparas y Corredores (200 personas)</option>
+                  <option value="Jardín Principal">Jardín Principal (120 personas)</option>
+                  <option value="Salón de Usos Múltiples">Salón de Usos Múltiples (120 personas)</option>
+                  <option value="Caballeriza">Caballeriza (90 personas)</option>
+                  <option value="Empedrado">Empedrado (150–200 personas)</option>
+                  <option value="Jardín Lateral">Jardín Lateral (150–200 personas)</option>
+                  <option value="Estacionamiento">Estacionamiento (40 carros)</option>
+                </select>
+                <span class="error-msg">Por favor selecciona el espacio deseado.</span>
+              </div>
+              <div class="form-field" id="field-fecha_evento">
+                <label for="fecha_evento">Fecha del evento <span class="req">*</span></label>
+                <input type="date" id="fecha_evento" name="fecha_evento" />
+                <span class="error-msg">Por favor selecciona la fecha del evento.</span>
+              </div>
+            </div>
+            <div class="form-row triple">
+              <div class="form-field">
+                <label for="hora_instalacion">Horario de montaje</label>
+                <input type="time" id="hora_instalacion" name="hora_instalacion" />
+              </div>
+              <div class="form-field">
+                <label for="hora_inicio">Inicio del evento</label>
+                <input type="time" id="hora_inicio" name="hora_inicio" />
+              </div>
+              <div class="form-field">
+                <label for="hora_fin">Fin / desmontaje</label>
+                <input type="time" id="hora_fin" name="hora_fin" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 · Equipos del Museo -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-number">4</div>
+            <span class="form-section-title">Equipos del Museo</span>
+          </div>
+          <div class="form-section-body">
+            <div class="form-row single">
+              <div class="form-field">
+                <label>Requerimientos de equipos del museo</label>
+                <div class="check-group mt-label">
+                  <label><input type="checkbox" name="equipos" value="Video beam" /> Video Beam</label>
+                  <label><input type="checkbox" name="equipos" value="Sistema de sonido" /> Sistema de sonido</label>
+                  <label><input type="checkbox" name="equipos" value="Micrófono" /> Micrófono</label>
+                  <label><input type="checkbox" name="equipos" value="Iluminación" /> Iluminación</label>
+                  <label><input type="checkbox" name="equipos" value="Piano de cola" /> Piano de cola</label>
+                  <label><input type="checkbox" name="equipos" value="Atriles" /> Atriles</label>
+                  <label><input type="checkbox" name="equipos" value="Sillas adicionales" /> Sillas adicionales</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 · Observaciones -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <div class="form-section-number">5</div>
+            <span class="form-section-title">Observaciones Adicionales</span>
+          </div>
+          <div class="form-section-body">
+            <div class="form-row single">
+              <div class="form-field">
+                <label for="observaciones">Requerimientos de seguridad u otros detalles</label>
+                <textarea id="observaciones" name="observaciones" rows="4" placeholder="Incluye cualquier detalle relevante: requerimientos especiales, restricciones, necesidades de accesibilidad, etc."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="form-error" role="alert">
+          <strong>No fue posible enviar tu solicitud.</strong><br>
+          Por favor verifica tu conexión e intenta nuevamente, o contáctanos directamente al +58 412 426 28 26.
+        </div>
+
+        <div class="form-submit-area">
+          <button type="submit" id="submit-btn" class="btn-primary">
+            <span id="btn-text">Enviar Solicitud</span>
+            <span id="btn-spinner" style="display:none;" aria-hidden="true">
+              <span class="loading-spinner"></span>
+            </span>
+          </button>
+          <p class="form-privacy">
+            Al enviar este formulario aceptas que tu información será utilizada
+            exclusivamente para gestionar tu solicitud de espacio en el Museo Quinta de Anauco.
+          </p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     PANTALLA DE AGRADECIMIENTO
+═══════════════════════════════════════ -->
+<div id="thank-you" role="dialog" aria-modal="true" aria-labelledby="ty-title">
+  <div class="ty-inner">
+    <div class="ty-icon">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 16l7 7 13-13" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="ty-eyebrow">Solicitud recibida</p>
+    <h2 id="ty-title" class="ty-title">
+      Gracias por<br>tu solicitud
+    </h2>
+    <p class="ty-body">
+      Hemos recibido tu solicitud de espacio para eventos en el Museo Quinta de Anauco.<br>
+      Nuestro equipo la revisará y se pondrá en contacto contigo a la brevedad
+      para confirmar disponibilidad y condiciones.
+    </p>
+    <p style="font-size:0.82rem; color:#7a8a42;">
+      Consultas: <strong style="color:#b5ab94;">+58 412 426 28 26</strong> ·
+      <strong style="color:#b5ab94;">eventosquintadeanauco@gmail.com</strong>
+    </p>
+
+    <div class="ty-divider"></div>
+
+    <p class="ty-donate-label">Hazte amigo del museo</p>
+    <p class="ty-donate-text">
+      El Museo Quinta de Anauco preserva siglos de arte y patrimonio colonial venezolano.
+      Si este espacio te inspira, considera hacer una donación.
+      Cada contribución hace posible que <em style="color:#f0e6d0;">el arte colonial siga respirando</em>.
+    </p>
+    <div class="ty-actions">
+      <a href="#donativos" class="btn-primary" onclick="closeThankYou()">Hazte Amigo →</a>
+      <button class="btn-outline" onclick="closeThankYou()">Volver al inicio</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER — sin CANTV, con correos
+═══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo_quinta_anauco.jpg" alt="Museo de Arte Colonial — Quinta de Anauco" />
+        <p>
+          Asociación Venezolana Amigos del Arte Colonial (AVAAC)<br>
+          Preservando el patrimonio cultural de Venezuela desde el siglo XVIII.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul style="list-style:none;">
+          <li style="display:flex;gap:0.7rem;align-items:flex-start;margin-bottom:0.8rem;">
+            <span style="color:#c4521a;font-size:0.9rem;flex-shrink:0;margin-top:0.05rem;">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2.5c0 7.2 6.3 13 13 12 .5-.1.8-.6.6-1.1l-1.2-3a1 1 0 00-1.1-.6l-2.2.5a9 9 0 01-4.4-4.4l.5-2.2a1 1 0 00-.6-1.1l-3-1.2A.9.9 0 002 2.5z"/></svg>
+            </span>
+            <span>
+              <span style="font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:#c4521a;display:block;margin-bottom:0.1rem;">Telf. y WhatsApp</span>
+              <span style="font-size:0.85rem;color:#f0e6d0;font-weight:500;">+58 412 426 28 26</span>
+            </span>
+          </li>
+          <li style="display:flex;gap:0.7rem;align-items:flex-start;margin-bottom:0.8rem;">
+            <span style="color:#c4521a;font-size:0.9rem;flex-shrink:0;margin-top:0.15rem;">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="14" height="10" rx="1"/><path d="M1 4l7 5 7-5"/></svg>
+            </span>
+            <span>
+              <a href="mailto:museoquintadeanauco@gmail.com" style="font-size:0.8rem;color:#7a8a42;text-decoration:none;display:block;transition:color 0.2s;line-height:1.6;" onmouseover="this.style.color='#f0e6d0'" onmouseout="this.style.color='#7a8a42'">museoquintadeanauco@gmail.com</a>
+              <a href="mailto:eventosquintadeanauco@gmail.com" style="font-size:0.8rem;color:#7a8a42;text-decoration:none;display:block;transition:color 0.2s;line-height:1.6;" onmouseover="this.style.color='#f0e6d0'" onmouseout="this.style.color='#7a8a42'">eventosquintadeanauco@gmail.com</a>
+            </span>
+          </li>
+          <li style="display:flex;gap:0.7rem;align-items:center;margin-bottom:0.6rem;">
+            <span style="color:#c4521a;flex-shrink:0;">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v2m0 8v2M2 8h2m8 0h2"/></svg>
+            </span>
+            <a href="http://www.quintadeanauco.com" target="_blank" rel="noopener" style="font-size:0.82rem;color:#7a8a42;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f0e6d0'" onmouseout="this.style.color='#7a8a42'">www.quintadeanauco.com</a>
+          </li>
+          <li style="display:flex;gap:0.7rem;align-items:center;">
+            <span style="color:#c4521a;flex-shrink:0;">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="2.5"/><circle cx="11.5" cy="4.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <a href="https://instagram.com/quintadeanauco" target="_blank" rel="noopener" style="font-size:0.82rem;color:#7a8a42;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#f0e6d0'" onmouseout="this.style.color='#7a8a42'">@quintadeanauco</a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ubicación</h4>
+        <ul>
+          <li><span>Avenida Panteón</span></li>
+          <li><span>San Bernardino</span></li>
+          <li><span>Diagonal al Hospital Clínicas Caracas</span></li>
+          <li><span>Caracas, Venezuela</span></li>
+          <li style="margin-top:0.8rem;"><span style="color:#c4521a;">Martes a Domingo</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Museo de Arte Colonial — Quinta de Anauco · AVAAC</p>
+      <p><a href="#hero">Volver arriba ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+  /* ── Mobile nav ─────────────────────────────────── */
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ── Space card → pre-select form ───────────────── */
+  function selectSpace(spaceName) {
+    const select = document.getElementById('espacio');
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === spaceName) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+    setTimeout(() => {
+      document.getElementById('formulario').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
+  /* ── Set min date ────────────────────────────────── */
+  const dateInput = document.getElementById('fecha_evento');
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  dateInput.min = tomorrow.toISOString().split('T')[0];
+
+  /* ── Validation ──────────────────────────────────── */
+  function validateField(fieldId, condition) {
+    const wrapper = document.getElementById('field-' + fieldId);
+    if (!wrapper) return condition;
+    const input = wrapper.querySelector('input, select, textarea');
+    if (condition) {
+      wrapper.classList.remove('has-error');
+      if (input) input.classList.remove('error');
+    } else {
+      wrapper.classList.add('has-error');
+      if (input) input.classList.add('error');
+    }
+    return condition;
+  }
+
+  function validateForm() {
+    const nombre     = document.getElementById('nombre').value.trim();
+    const cedula     = document.getElementById('cedula').value.trim();
+    const telefono   = document.getElementById('telefono').value.trim();
+    const correo     = document.getElementById('correo').value.trim();
+    const descripcion= document.getElementById('descripcion').value.trim();
+    const finesEl    = document.querySelector('input[name="fines_comerciales"]:checked');
+    const cantidad   = document.getElementById('cantidad_personas').value;
+    const espacio    = document.getElementById('espacio').value;
+    const fecha      = document.getElementById('fecha_evento').value;
+    const emailRx    = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let valid = true;
+    if (!validateField('nombre',           nombre.length >= 2))              valid = false;
+    if (!validateField('cedula',           cedula.length >= 4))              valid = false;
+    if (!validateField('telefono',         telefono.length >= 7))            valid = false;
+    if (!validateField('correo',           emailRx.test(correo)))            valid = false;
+    if (!validateField('descripcion',      descripcion.length >= 10))        valid = false;
+    if (!validateField('fines_comerciales',!!finesEl))                       valid = false;
+    if (!validateField('cantidad_personas',cantidad && parseInt(cantidad)>0)) valid = false;
+    if (!validateField('espacio',          !!espacio))                       valid = false;
+    if (!validateField('fecha_evento',     !!fecha))                         valid = false;
+    return valid;
+  }
+
+  /* ── Collect data ────────────────────────────────── */
+  function collectData() {
+    const equipos = Array.from(document.querySelectorAll('input[name="equipos"]:checked'))
+                         .map(el => el.value);
+    return {
+      nombre:            document.getElementById('nombre').value.trim(),
+      cedula:            document.getElementById('cedula').value.trim(),
+      telefono:          document.getElementById('telefono').value.trim(),
+      correo:            document.getElementById('correo').value.trim(),
+      institucion:       document.getElementById('institucion').value.trim(),
+      descripcion:       document.getElementById('descripcion').value.trim(),
+      fines_comerciales: document.querySelector('input[name="fines_comerciales"]:checked')?.value || '',
+      cantidad_personas: document.getElementById('cantidad_personas').value,
+      empresas_apoyo:    document.getElementById('empresas_apoyo').value.trim(),
+      espacio:           document.getElementById('espacio').value,
+      fecha_evento:      document.getElementById('fecha_evento').value,
+      hora_instalacion:  document.getElementById('hora_instalacion').value,
+      hora_inicio:       document.getElementById('hora_inicio').value,
+      hora_fin:          document.getElementById('hora_fin').value,
+      equipos_museo:     equipos.join(', '),
+      observaciones:     document.getElementById('observaciones').value.trim(),
+      timestamp:         new Date().toISOString(),
+      fuente:            'Web Dashboard Quinta de Anauco',
+    };
+  }
+
+  /* ── Submit con manejo robusto de CORS ──────────── */
+  const WEBHOOK = '/api/solicitudes';
+  const form       = document.getElementById('solicitud-form');
+  const submitBtn  = document.getElementById('submit-btn');
+  const btnText    = document.getElementById('btn-text');
+  const btnSpinner = document.getElementById('btn-spinner');
+  const formError  = document.getElementById('form-error');
+  let submitting   = false;
+
+  function showThankYou() {
+    document.getElementById('thank-you').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
+  }
+
+  function resetBtn() {
+    submitting = false;
+    submitBtn.disabled = false;
+    btnText.textContent = 'Enviar Solicitud';
+    btnSpinner.style.display = 'none';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    formError.style.display = 'none';
+
+    if (!validateForm()) {
+      const firstError = form.querySelector('.has-error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    submitting = true;
+    submitBtn.disabled = true;
+    btnText.textContent = 'Enviando…';
+    btnSpinner.style.display = 'inline-flex';
+
+    const payload = JSON.stringify(collectData());
+    const N8N_DIRECT = 'https://hook.eu2.make.com/jx5786xck6raid94eq7dsckxs96c9w6n';
+
+    /* Intento 1: proxy Netlify — evita CORS y permite leer la respuesta */
+    try {
+      const res = await fetch(WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+      });
+      if (res.ok) {
+        resetBtn(); showThankYou(); return;
+      }
+      console.warn('Proxy respondió', res.status, '— intentando fallback directo');
+    } catch (err1) {
+      console.warn('Proxy no disponible:', err1.message);
+    }
+
+    /* Intento 2: directo a n8n con no-cors (request simple, sin preflight CORS)
+       text/plain = simple request → el navegador envía sin bloqueo aunque no podamos leer la respuesta */
+    try {
+      await fetch(N8N_DIRECT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: payload,
+      });
+      /* no-cors siempre resuelve (opaque response) — asumimos éxito */
+      resetBtn(); showThankYou(); return;
+    } catch (err2) {
+      console.error('Fallback directo también falló:', err2.message);
+      resetBtn();
+      formError.style.display = 'block';
+      formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  /* ── Close thank-you ─────────────────────────────── */
+  function closeThankYou() {
+    document.getElementById('thank-you').classList.remove('active');
+    document.body.style.overflow = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Nav highlight on scroll ─────────────────────── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-links a[href^="#"]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const active = link.getAttribute('href') === '#' + entry.target.id;
+          link.style.color = active ? '#f0e6d0' : '';
+        });
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
